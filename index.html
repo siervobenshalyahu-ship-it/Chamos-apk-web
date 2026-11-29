@@ -600,7 +600,7 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
       <code>75:EB:E7:9F:FD:D2:F0:56:1B:5D:D7:52:CC:4B:9D:6D:C5:B7:AF:F2:70:F1:3E:66:2D:D8:4B:4E:2F:A1:47:F4</code>
       <p>Si una copia muestra el aviso "Copia no oficial", bórrala y descarga la oficial aquí.</p>
     </details>
-    <p style="opacity:.75;font-size:.85em">Contamos las visitas y las descargas sin cookies. Guardamos la dirección IP, el país, el modelo del teléfono o el navegador de quien entra, solo para saber cuánta gente usa Chamos.</p>
+    <p style="opacity:.75;font-size:.85em">Contamos las visitas y las descargas sin cookies. Guardamos la dirección IP, el país, el modelo del teléfono o el navegador de quien entra, y también cuando se abre por primera vez la app de Chamos o alguno de nuestros juegos instalados, solo para saber cuánta gente los usa.</p>
     <p id="credits">Chamos es software libre con licencia AGPL-3.0. No está afiliada a Meta ni a otras aplicaciones de mensajería. <a href="https://github.com/siervobenshalyahu-ship-it/Chamos/tree/base-propia">Código fuente y licencia</a> · <a href="privacidad.html">Política de privacidad</a></p>
   </div>
 </footer>
@@ -731,18 +731,19 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
         DISP = { m: h.model || "", o: (navigator.userAgentData.platform === "Windows" ? "" : "") + (h.platformVersion || "") };
       }).catch(function () {})
     : Promise.resolve();
-  function enviar(t) {
+  function enviar(t, app) {
     listo.then(function () {
       try {
         fetch(URL_E, { method: "POST", keepalive: true, headers: { "content-type": "text/plain" },
-          body: JSON.stringify({ t: t, id: anon(), p: location.pathname, m: DISP.m || "", o: DISP.o || "" }) }).catch(function () {});
+          body: JSON.stringify({ t: t, a: app || "chamos", id: anon(), p: location.pathname, m: DISP.m || "", o: DISP.o || "" }) }).catch(function () {});
       } catch (e) {}
     });
   }
   enviar("visita");
   document.addEventListener("click", function (ev) {
     var a = ev.target.closest && ev.target.closest("a");
-    if (a && /Chamos\.apk/.test(a.href || "")) enviar("descarga");
+    var m = a && (a.href || "").match(/(Chamos|juegos-de-mesas-venezolanos|yahushua)\.apk/i);
+    if (m) enviar("descarga", { "chamos": "chamos", "juegos-de-mesas-venezolanos": "juegos-mesa", "yahushua": "yahushua" }[m[1].toLowerCase()]);
   });
 })();
 </script>
