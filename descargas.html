@@ -24,6 +24,8 @@ h2{font-size:1rem;color:var(--y);text-transform:uppercase;letter-spacing:.06em;m
 .item .tx{flex:1;min-width:0}.item b{display:block}.item small{color:var(--m);display:block}
 .item button{flex:none;background:var(--a);color:#04121a;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}
 .item button:disabled{opacity:.6}
+.tabs{display:flex;gap:8px;margin:20px 0 14px}.tabs button{flex:1;background:var(--card);color:var(--m);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-weight:700;cursor:pointer}.tabs button.on{background:var(--a);color:#04121a;border-color:var(--a)}
+section[hidden]{display:none}
 .msg{min-height:1.4em;margin:12px 0 0;color:var(--y);text-align:center}
 .nota{color:var(--m);font-size:.88rem;margin-top:18px}
 @media(max-width:480px){.item{flex-wrap:wrap}.item button{width:100%}}
@@ -38,15 +40,20 @@ h2{font-size:1rem;color:var(--y);text-transform:uppercase;letter-spacing:.06em;m
   <button class="salir" id="salir" type="button">Salir</button>
 </header>
 
-<h2>📱 Android (APK)</h2>
+<div class="tabs" role="tablist"><button type="button" role="tab" id="t-apk" class="on">📱 Android (APK)</button><button type="button" role="tab" id="t-win">🖥️ Windows (.exe)</button></div>
+<section id="p-apk">
 <div class="item"><div class="ic"><img src="img/icono-chamos.png" alt=""></div><div class="tx"><b>Chamos</b><small>La app de mensajería para venezolanos.</small></div><button data-app="chamos">Descargar</button></div>
 <div class="item"><div class="ic"><img src="img/icono-juegos.png" alt=""></div><div class="tx"><b>Juegos de mesas venezolanos</b><small>Dominó, truco, bingo y más.</small></div><button data-app="juegos">Descargar</button></div>
 <div class="item"><div class="ic"><img src="img/icono-golpe.svg" alt=""></div><div class="tx"><b>Golpe, secuestro o traición</b><small>El juego.</small></div><button data-app="golpe">Descargar</button></div>
 <div class="item"><div class="ic">📺</div><div class="tx"><b>Chamos TV</b><small>TV en vivo de Venezuela y el mundo (versión de prueba).</small></div><button data-app="tv">Descargar</button></div>
 
-<h2>🖥️ Windows (.exe, 64 y 32 bits)</h2>
+</section>
+<section id="p-win" hidden>
+<p class="nota" style="margin:0 0 12px">Para Windows de 64 y 32 bits.</p>
 <div class="item"><div class="ic"><img src="img/icono-chamos.png" alt=""></div><div class="tx"><b>Chamos para Windows (portátil)</b><small>Sin instalar. Versión de prueba.</small></div><button data-win="Chamos.exe">Descargar</button></div>
 <div class="item"><div class="ic"><img src="img/icono-chamos.png" alt=""></div><div class="tx"><b>Chamos para Windows (instalador)</b><small>Se instala como cualquier programa.</small></div><button data-win="Chamos-Instalador.exe">Descargar</button></div>
+
+</section>
 
 <p class="msg" id="msg"></p>
 <p class="nota">Si el teléfono pide permiso para instalar apps de esta fuente, acéptalo. Si Windows muestra “Windows protegió su PC”, toca <b>Más información</b> y luego <b>Ejecutar de todas formas</b>: es normal en programas nuevos. Descarga solo desde esta página.</p>
@@ -63,6 +70,14 @@ h2{font-size:1rem;color:var(--y);text-transform:uppercase;letter-spacing:.06em;m
   if (!s) { location.replace("index.html#entrar"); return; }
   if (s.nombre) $("nom").textContent = s.nombre.split(" ")[0];
   $("salir").onclick = function () { try { localStorage.removeItem("chamos_sesion"); } catch (e) {} location.href = "index.html"; };
+  function pestana(w) {
+    $("p-apk").hidden = w; $("p-win").hidden = !w;
+    $("t-apk").className = w ? "" : "on"; $("t-win").className = w ? "on" : "";
+    $("msg").textContent = "";
+  }
+  $("t-apk").onclick = function () { pestana(false); };
+  $("t-win").onclick = function () { pestana(true); };
+  if (/Windows/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent)) pestana(true);
   function aviso(t) { $("msg").textContent = t; }
   document.addEventListener("click", function (ev) {
     var b = ev.target.closest && ev.target.closest("button[data-app],button[data-win]");
