@@ -365,9 +365,9 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
         <b>📺 Chamos TV</b> <small style="opacity:.8">(versión de prueba, Android 7.0 o superior)</small><br>
         TV en vivo de Venezuela y el mundo: noticias, cultura y más. Se abre directo en el reproductor.
         <span style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
-          <a class="btn solid" href="descargas/Chamos-TV.apk" download="Chamos-TV.apk" style="cursor:pointer">Descargar Chamos TV (Android)</a>
+          <button type="button" class="btn solid" data-bajar="tv" style="cursor:pointer">Descargar Chamos TV (Android)</button>
         </span>
-        <small style="display:block;margin-top:10px;opacity:.85">Si el teléfono pide permiso para instalar apps de esta fuente, acéptalo. Descárgalo solo desde esta página.</small>
+        <small style="display:block;margin-top:10px;opacity:.85">Para descargarlo te pedimos registrarte con tu correo (gratis). Si el teléfono pide permiso para instalar apps de esta fuente, acéptalo.</small>
       </div>
       <p class="ver-info" id="ver-info" style="margin:10px 0 0;font-size:.9rem;opacity:.8">Versión: <b id="ver-num">…</b> · <span id="ver-fecha"></span>Requiere Android 7.0 o superior</p>
       <div class="rail-wrap games hero-juegos"><div class="rail" id="track-juegos" role="region" aria-label="Carrusel de juegos: desliza con el dedo o usa las flechas" tabindex="0">
@@ -1155,7 +1155,7 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
     bn.style.display = bx.style.display = (modo === "reg" && paso === 1) ? "" : "none";
     sub.textContent = paso === 2 ? sub.textContent :
       (ent ? "Escribe el correo con el que te registraste y te enviamos un código de 6 números."
-           : "Pon tu nombre y tu correo. Te enviamos un código de 6 números. Con tu cuenta podrás descargar Chamos" + (destino === "golpe" ? ", el juego" : destino === "juegos" ? ", los juegos de mesas" : "") + " y usar Mi teléfono.");
+           : "Pon tu nombre y tu correo. Te enviamos un código de 6 números. Con tu cuenta podrás descargar Chamos" + (destino === "golpe" ? ", el juego" : destino === "juegos" ? ", los juegos de mesas" : destino === "tv" ? ", Chamos TV" : "") + " y usar Mi teléfono.");
     go.textContent = paso === 2 ? "Verificar y entrar" : "Enviarme el código";
   }
   function paso1() {
@@ -1224,7 +1224,7 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
       }).catch(function () { go.disabled = false; msg.textContent = "Sin conexión, intenta otra vez"; });
     } else {
       msg.textContent = "Verificando…";
-      post("/web/verificar", { email: m, codigo: $("reg-codigo").value.trim(), app: (destino === "golpe" || destino === "juegos") ? destino : "chamos" }).then(function (j) {
+      post("/web/verificar", { email: m, codigo: $("reg-codigo").value.trim(), app: (destino === "golpe" || destino === "juegos" || destino === "tv") ? destino : "chamos" }).then(function (j) {
         go.disabled = false;
         if (!j.ok) { msg.textContent = j.error || "Código incorrecto"; return; }
         guardar({ sesion: j.sesion, exp: j.exp, email: m.trim().toLowerCase(), nombre: j.nombre || n });
