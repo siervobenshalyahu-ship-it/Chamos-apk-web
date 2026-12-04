@@ -952,7 +952,20 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
     for (var i = 1; i <= n; i++) l.push([nombre, lugar + " (foto " + i + " por agregar)", prefijo + "-" + i + ".jpg"]);
     gallery(id, l);
   }
-  patrimonio("pat-coro", "Coro y su Puerto", "Falcón", "patrimonio-coro", 5);
+  gallery("pat-coro", [
+    ["La Vela de Coro", "Municipio Colina, Falcón", "patrimonio-coro-1.jpg"],
+    ["Casona azul", "La Vela de Coro, Falcón", "patrimonio-coro-2.jpg"],
+    ["Paseo de las banderas", "La Vela de Coro, Falcón", "patrimonio-coro-3.jpg"],
+    ["Playa", "La Vela de Coro, Falcón", "patrimonio-coro-4.jpg"],
+    ["Calle colonial", "La Vela de Coro, Falcón", "patrimonio-coro-5.jpg"],
+    ["Iglesia", "La Vela de Coro, Falcón", "patrimonio-coro-6.jpg"],
+    ["Iglesia, foto antigua", "La Vela de Coro, Falcón", "patrimonio-coro-7.jpg"],
+    ["La costa", "La Vela de Coro, Falcón", "patrimonio-coro-8.jpg"],
+    ["Botes en la bahía", "La Vela de Coro, Falcón", "patrimonio-coro-9.jpg"],
+    ["La Vela de Coro", "Vista del pueblo", "patrimonio-coro-10.jpg"],
+    ["Plaza y monumento", "La Vela de Coro, Falcón", "patrimonio-coro-11.jpg"],
+    ["Monumento y bandera", "La Vela de Coro, Falcón", "patrimonio-coro-12.jpg"]
+  ]);
   patrimonio("pat-canaima", "Parque Nacional Canaima", "Bolívar", "patrimonio-canaima", 5);
   patrimonio("pat-ucv", "Ciudad Universitaria de Caracas", "Caracas", "patrimonio-ucv", 5);
   (function () {
