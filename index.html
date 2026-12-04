@@ -398,6 +398,42 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
   <div class="rail-wrap"><div class="rail" id="track" role="region" aria-label="Galería de lugares de Venezuela (desliza o usa las flechas)" tabindex="0"></div></div>
 </section>
 
+<section id="patrimonios">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Patrimonio de la Humanidad</p>
+      <h2>Lo que Venezuela le <em>regaló al mundo</em></h2>
+      <p>Tres lugares venezolanos reconocidos por la UNESCO, y un espacio para los patrimonios naturales.</p>
+    </div>
+    <div class="head" style="margin-top:34px">
+      <p class="kicker">Falcón &middot; 1993</p>
+      <h2>Coro y su Puerto (La Vela de Coro)</h2>
+    </div>
+  </div>
+  <div class="rail-wrap" style="margin-top:18px"><div class="rail" id="pat-coro" role="region" aria-label="Galería de Coro y su Puerto (desliza o usa las flechas)" tabindex="0"></div></div>
+  <div class="wrap">
+    <div class="head" style="margin-top:44px">
+      <p class="kicker">Bolívar &middot; 1994</p>
+      <h2>Parque Nacional Canaima</h2>
+    </div>
+  </div>
+  <div class="rail-wrap" style="margin-top:18px"><div class="rail" id="pat-canaima" role="region" aria-label="Galería del Parque Nacional Canaima (desliza o usa las flechas)" tabindex="0"></div></div>
+  <div class="wrap">
+    <div class="head" style="margin-top:44px">
+      <p class="kicker">Caracas &middot; 2000</p>
+      <h2>Ciudad Universitaria de Caracas</h2>
+    </div>
+  </div>
+  <div class="rail-wrap" style="margin-top:18px"><div class="rail" id="pat-ucv" role="region" aria-label="Galería de la Ciudad Universitaria de Caracas (desliza o usa las flechas)" tabindex="0"></div></div>
+  <div class="wrap">
+    <div class="head" style="margin-top:44px">
+      <p class="kicker">Patrimonios naturales</p>
+      <h2>Los 37 patrimonios naturales</h2>
+    </div>
+  </div>
+  <div class="rail-wrap" style="margin-top:18px"><div class="rail" id="pat-naturales" role="region" aria-label="Galería de los 37 patrimonios naturales (desliza o usa las flechas)" tabindex="0"></div></div>
+</section>
+
 <section id="juegos">
   <div class="wrap">
     <div class="head">
@@ -910,6 +946,20 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
     ["Choroní", "Aragua", "choroni.jpg"]
   ]);
   setupRail(document.getElementById("track-juegos"));
+  /* Patrimonios: carruseles sin fotos todavía. Para agregar una foto, súbela a fotos/ con el nombre indicado aquí. */
+  function patrimonio(id, nombre, lugar, prefijo, n) {
+    var l = [];
+    for (var i = 1; i <= n; i++) l.push([nombre, lugar + " (foto " + i + " por agregar)", prefijo + "-" + i + ".jpg"]);
+    gallery(id, l);
+  }
+  patrimonio("pat-coro", "Coro y su Puerto", "Falcón", "patrimonio-coro", 5);
+  patrimonio("pat-canaima", "Parque Nacional Canaima", "Bolívar", "patrimonio-canaima", 5);
+  patrimonio("pat-ucv", "Ciudad Universitaria de Caracas", "Caracas", "patrimonio-ucv", 5);
+  (function () {
+    var l = [];
+    for (var i = 1; i <= 37; i++) l.push(["Patrimonio natural " + i, "Por agregar", "patrimonio-natural-" + i + ".jpg"]);
+    gallery("pat-naturales", l);
+  })();
   gallery("track2", [
     ["La ere", "Juego de calle", "la-ere.jpg"],
     ["Cero contra cero", "Juego de calle", "cero-contra-cero.jpg"],
