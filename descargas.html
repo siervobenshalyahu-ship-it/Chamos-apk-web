@@ -94,7 +94,7 @@ section[hidden]{display:none}
   $("t-apk").onclick = function () { pestana(false); };
   $("t-win").onclick = function () { pestana(true); };
   if (/Windows/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent)) pestana(true);
-  var DESCARGAS_CERRADAS = true; // poner en false para abrir las descargas
+  var DESCARGAS_CERRADAS = false; // poner en false para abrir las descargas
   function aviso(t) { $("msg").textContent = t; }
   document.addEventListener("click", function (ev) {
     var b = ev.target.closest && ev.target.closest("button[data-app],button[data-win]");
