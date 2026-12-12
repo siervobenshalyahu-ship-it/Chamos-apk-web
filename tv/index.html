@@ -1,0 +1,44 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101418"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Chamos TV"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Chamos TV</title>
+<style>
+:root{--bg:#101418;--c:#1a2129;--t:#e8edf2;--a:#ffcc00;--m:#8a97a5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px system-ui,-apple-system,"Segoe UI",sans-serif;padding-top:env(safe-area-inset-top)}
+header{position:sticky;top:0;background:#0b0e11;padding:12px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:2px solid var(--a);z-index:2}
+h1{margin:0;font-size:22px;color:var(--a)}input,button,select{font:inherit;border-radius:8px;border:1px solid #2c3743;background:var(--c);color:var(--t);padding:8px 12px}
+input{flex:1;min-width:200px}button{cursor:pointer}button:hover{border-color:var(--a)}
+main{padding:16px 20px}h2{font-size:15px;color:var(--a);margin:22px 0 8px;text-transform:uppercase;letter-spacing:.05em}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.c{background:var(--c);border:1px solid #26303a;border-radius:10px;padding:12px 14px;cursor:pointer;text-align:left}
+.c:hover,.c:focus{border-color:var(--a);outline:none}.c b{display:block}.c small{color:var(--m)}
+#nuevo{display:none;gap:8px;padding:10px 20px;background:#0b0e11;flex-wrap:wrap}#nuevo.on{display:flex}
+footer{padding:20px;color:var(--m);font-size:13px}
+</style>
+<header><h1>📺 Chamos TV</h1><input id="q" placeholder="Buscar canal o país…">
+<select id="p"><option value="">Todos los países</option></select><button id="mas">＋ Mi canal</button></header>
+<div id="nuevo"><input id="nn" placeholder="Nombre del canal"><input id="nu" placeholder="Dirección (https://…)"><button id="gn">Guardar</button></div>
+<main id="l"></main>
+<footer>Enter o clic para ver · Los canales de tipo página web se abren en una pestaña nueva de Safari; los de señal directa se ven aquí mismo. Las señales son de sus propios dueños; algunas pueden no estar disponibles según tu país.</footer>
+<script>
+let todos=[],mis=[];try{mis=JSON.parse(localStorage.getItem('mis')||'[]')}catch(e){}
+const $=id=>document.getElementById(id);
+function pintar(){
+  const q=$('q').value.toLowerCase().trim(),p=$('p').value;
+  const lista=[...mis.map(x=>({...x,pais:'Mis canales',categoria:'Guardados',tipo:'web'})),...todos].filter(c=>
+    (!p||c.pais===p)&&(!q||(c.nombre+' '+c.pais+' '+c.categoria).toLowerCase().includes(q)));
+  const g={};lista.forEach(c=>(g[c.pais]=g[c.pais]||[]).push(c));
+  $('l').innerHTML='';
+  Object.keys(g).forEach(pais=>{
+    const h=document.createElement('h2');h.textContent=pais;$('l').appendChild(h);
+    const d=document.createElement('div');d.className='g';
+    g[pais].forEach(c=>{const b=document.createElement('button');b.className='c';
+      b.innerHTML='<b></b><small></small>';b.firstChild.textContent=c.nombre;b.lastChild.textContent=c.categoria||'';
+      b.onclick=()=>{if(c.tipo==='hls')location.href='player.html?u='+encodeURIComponent(c.url)+'&n='+encodeURIComponent(c.nombre||'');else window.open(c.url,'_blank','noopener')};d.appendChild(b)});
+    $('l').appendChild(d)});
+  if(!lista.length)$('l').textContent='No hay canales con esa búsqueda.';
+}
+fetch("canales.json").then(r=>r.json()).catch(()=>[]).then(c=>{todos=c;[...new Set(c.map(x=>x.pais))].sort().forEach(x=>{const o=document.createElement('option');o.value=o.textContent=x;$('p').appendChild(o)});pintar()});
+$('q').oninput=pintar;$('p').onchange=pintar;
+$('mas').onclick=()=>$('nuevo').classList.toggle('on');
+$('gn').onclick=()=>{const n=$('nn').value.trim()||'Mi canal',u=$('nu').value.trim();if(!/^https?:\/\//i.test(u))return;
+  mis.push({nombre:n,url:u});try{localStorage.setItem('mis',JSON.stringify(mis))}catch(e){}
+  $('nn').value=$('nu').value='';$('nuevo').classList.remove('on');pintar()};
+</script><script>if('serviceWorker'in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script></html>

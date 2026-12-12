@@ -1,0 +1,432 @@
+[
+ {
+  "nombre": "Venevisión (en Venevisión Play)",
+  "pais": "Venezuela",
+  "categoria": "TV abierta · su señal en vivo es por Venevisión Play",
+  "tipo": "web",
+  "url": "https://venevisionplay.com/",
+  "estatal": false,
+  "verificado": false
+ },
+ {
+  "nombre": "Globovisión",
+  "pais": "Venezuela",
+  "categoria": "Noticias",
+  "tipo": "web",
+  "url": "https://globovision.com/",
+  "estatal": false,
+  "verificado": false
+ },
+ {
+  "nombre": "Televen",
+  "pais": "Venezuela",
+  "categoria": "TV abierta · en vivo",
+  "tipo": "web",
+  "url": "https://app.televen.com/player/live?channelId=20000841&categoryId=0&categoryName=Featured+Live+Channels&channelNumber=1&featured=true",
+  "estatal": false,
+  "verificado": false
+ },
+ {
+  "nombre": "Venezolana de Televisión (VTV)",
+  "pais": "Venezuela",
+  "categoria": "TV abierta · en vivo por YouTube",
+  "tipo": "web",
+  "url": "https://www.youtube.com/live/kzuEqBabs1c",
+  "estatal": true,
+  "verificado": false
+ },
+ {
+  "nombre": "TVes",
+  "pais": "Venezuela",
+  "categoria": "TV abierta · en vivo",
+  "tipo": "web",
+  "url": "https://www.tves.gob.ve/en-vivo/",
+  "estatal": true,
+  "verificado": false
+ },
+ {
+  "nombre": "ViVe",
+  "pais": "Venezuela",
+  "categoria": "Cultura · en vivo por YouTube",
+  "tipo": "web",
+  "url": "https://www.youtube.com/live/Rp18JfFQRl0",
+  "estatal": true,
+  "verificado": false
+ },
+ {
+  "nombre": "ANTV (Asamblea Nacional)",
+  "pais": "Venezuela",
+  "categoria": "Legislativo · en vivo (vía FreeTV)",
+  "tipo": "web",
+  "url": "https://freetv.studio/es/channel/ANTV.ve",
+  "estatal": true,
+  "verificado": false
+ },
+ {
+  "nombre": "Tubi (películas y series gratis)",
+  "pais": "Estados Unidos",
+  "categoria": "Cine y series gratis",
+  "tipo": "web",
+  "url": "https://tubitv.com/",
+  "estatal": false,
+  "verificado": false
+ },
+ {
+  "nombre": "Canela TV (gratis)",
+  "pais": "Latinoamérica",
+  "categoria": "Cine y series gratis",
+  "tipo": "web",
+  "url": "https://www.canelatv.com/",
+  "estatal": false,
+  "verificado": false
+ },
+ {
+  "nombre": "VIX (antes Prende TV; contenido de RCTV)",
+  "pais": "Latinoamérica",
+  "categoria": "Cine y series gratis",
+  "tipo": "web",
+  "url": "https://vix.com/",
+  "estatal": false,
+  "verificado": false
+ },
+ {
+  "nombre": "VPItv",
+  "pais": "Venezuela",
+  "categoria": "Solo internet · en vivo por YouTube",
+  "tipo": "web",
+  "url": "https://www.youtube.com/live/1OLapjBB8uQ",
+  "estatal": false,
+  "verificado": false
+ },
+ {
+  "nombre": "France 24 en español",
+  "pais": "Francia",
+  "categoria": "Noticias",
+  "tipo": "hls",
+  "url": "https://live.france24.com/hls/live/2037220-b/F24_ES_HI_HLS/master_5000.m3u8",
+  "estatal": true,
+  "verificado": false,
+  "web": "https://www.france24.com/es/en-directo"
+ },
+ {
+  "nombre": "Euronews en español",
+  "pais": "Europa",
+  "categoria": "Noticias",
+  "tipo": "web",
+  "url": "https://es.euronews.com/live",
+  "estatal": false,
+  "verificado": false
+ },
+ {
+  "nombre": "Al Jazeera (inglés)",
+  "pais": "Catar",
+  "categoria": "Noticias",
+  "tipo": "hls",
+  "url": "https://live-hls-web-aje.getaj.net/AJE/index.m3u8",
+  "estatal": true,
+  "verificado": false,
+  "web": "https://www.aljazeera.com/live"
+ },
+ {
+  "nombre": "NHK World",
+  "pais": "Japón",
+  "categoria": "Noticias",
+  "tipo": "hls",
+  "url": "https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8",
+  "estatal": true,
+  "verificado": false,
+  "web": "https://www3.nhk.or.jp/nhkworld/en/live/"
+ },
+ {
+  "nombre": "DIARIO 24 (RTVE 24 Horas)",
+  "pais": "España",
+  "categoria": "Noticias",
+  "tipo": "web",
+  "url": "https://www.rtve.es/play/videos/directo/canales-lineales/24h/",
+  "estatal": true,
+  "verificado": false
+ },
+ {
+  "nombre": "RT en Español",
+  "pais": "Rusia",
+  "categoria": "Noticias",
+  "tipo": "web",
+  "url": "https://actualidad-rt.com/en_vivo",
+  "estatal": true,
+  "verificado": false
+ },
+ {
+  "nombre": "NASA+",
+  "pais": "Estados Unidos",
+  "categoria": "Ciencia",
+  "tipo": "hls",
+  "url": "https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master.m3u8",
+  "estatal": true,
+  "verificado": false,
+  "web": "https://plus.nasa.gov/scheduled-video/"
+ },
+ {
+  "nombre": "DW Español",
+  "pais": "Alemania",
+  "categoria": "Noticias",
+  "tipo": "hls",
+  "url": "https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/index.m3u8",
+  "estatal": true,
+  "verificado": false,
+  "web": "https://www.dw.com/es/"
+ },
+ {
+  "nombre": "TeleSUR",
+  "pais": "Latinoamérica",
+  "categoria": "Noticias · en vivo por YouTube",
+  "tipo": "web",
+  "url": "https://www.youtube.com/live/8WiJ-Xx8N4g",
+  "estatal": true,
+  "verificado": false
+ },
+ {
+  "nombre": "teleSUR – España decide su futuro",
+  "pais": "Latinoamérica",
+  "categoria": "Noticias · especial",
+  "tipo": "web",
+  "url": "https://www.telesurtv.net/programas-especiales/",
+  "estatal": true,
+  "verificado": false
+ },
+ {
+  "nombre": "CGTN en Español",
+  "pais": "China",
+  "categoria": "Noticias",
+  "tipo": "web",
+  "url": "https://espanol.cgtn.com/",
+  "estatal": true,
+  "verificado": false
+ },
+ {
+  "nombre": "NTN24",
+  "pais": "Colombia",
+  "categoria": "Noticias",
+  "tipo": "web",
+  "url": "https://www.ntn24.com/",
+  "estatal": false,
+  "verificado": false
+ },
+ {
+  "nombre": "TVE Internacional",
+  "pais": "España",
+  "categoria": "TV abierta",
+  "tipo": "web",
+  "url": "https://www.rtve.es/play/videos/directo/tve-internacional/",
+  "estatal": true,
+  "verificado": false
+ },
+ {
+  "nombre": "France 24 (inglés)",
+  "pais": "Francia",
+  "categoria": "Noticias",
+  "tipo": "hls",
+  "url": "https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_5000.m3u8",
+  "estatal": true,
+  "verificado": false,
+  "web": "https://www.france24.com/en/live"
+ },
+ {
+  "nombre": "Euronews (inglés)",
+  "pais": "Europa",
+  "categoria": "Noticias",
+  "tipo": "web",
+  "url": "https://www.euronews.com/live",
+  "estatal": false,
+  "verificado": false
+ },
+ {
+  "nombre": "DW (inglés)",
+  "pais": "Alemania",
+  "categoria": "Noticias",
+  "tipo": "hls",
+  "url": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8",
+  "estatal": true,
+  "verificado": false,
+  "web": "https://www.dw.com/en/live-tv/s-100825"
+ },
+ {
+  "nombre": "Sky News",
+  "pais": "Reino Unido",
+  "categoria": "Noticias",
+  "tipo": "web",
+  "url": "https://news.sky.com/watch-live",
+  "estatal": false,
+  "verificado": false
+ },
+ {
+  "nombre": "ABC News Live",
+  "pais": "Estados Unidos",
+  "categoria": "Noticias",
+  "tipo": "web",
+  "url": "https://abcnews.go.com/Live",
+  "estatal": false,
+  "verificado": false
+ },
+ {
+  "nombre": "CBS News 24/7",
+  "pais": "Estados Unidos",
+  "categoria": "Noticias",
+  "tipo": "web",
+  "url": "https://www.cbsnews.com/live/",
+  "estatal": false,
+  "verificado": false
+ },
+ {
+  "nombre": "NBC News NOW",
+  "pais": "Estados Unidos",
+  "categoria": "Noticias",
+  "tipo": "web",
+  "url": "https://www.nbcnews.com/now",
+  "estatal": false,
+  "verificado": false
+ },
+ {
+  "nombre": "Bloomberg TV",
+  "pais": "Estados Unidos",
+  "categoria": "Economía",
+  "tipo": "web",
+  "url": "https://www.bloomberg.com/live",
+  "estatal": false,
+  "verificado": false
+ },
+ {
+  "nombre": "TRT World",
+  "pais": "Turquía",
+  "categoria": "Noticias",
+  "tipo": "web",
+  "url": "https://www.trtworld.com/live",
+  "estatal": true,
+  "verificado": false
+ },
+ {
+  "nombre": "Africanews",
+  "pais": "África",
+  "categoria": "Noticias",
+  "tipo": "web",
+  "url": "https://www.africanews.com/live",
+  "estatal": false,
+  "verificado": false
+ },
+ {
+  "nombre": "i24NEWS",
+  "pais": "Israel",
+  "categoria": "Noticias",
+  "tipo": "web",
+  "url": "https://www.i24news.tv/",
+  "estatal": false,
+  "verificado": false
+ },
+ {
+  "nombre": "WION",
+  "pais": "India",
+  "categoria": "Noticias",
+  "tipo": "web",
+  "url": "https://www.wionews.com/live-tv",
+  "estatal": false,
+  "verificado": false
+ },
+ {
+  "nombre": "Rai News 24",
+  "pais": "Italia",
+  "categoria": "Noticias",
+  "tipo": "web",
+  "url": "https://www.rainews.it/dirette/rainews24",
+  "estatal": true,
+  "verificado": false
+ },
+ {
+  "nombre": "TV Brasil",
+  "pais": "Brasil",
+  "categoria": "TV abierta",
+  "tipo": "web",
+  "url": "https://tvbrasil.ebc.com.br/",
+  "estatal": true,
+  "verificado": false
+ },
+ {
+  "nombre": "N+ (noticias de Televisa)",
+  "pais": "México",
+  "categoria": "Noticias en vivo",
+  "tipo": "web",
+  "url": "https://www.nmas.com.mx/en-vivo/",
+  "estatal": false,
+  "verificado": false
+ },
+ {
+  "nombre": "Telemundo",
+  "pais": "Estados Unidos",
+  "categoria": "TV abierta · la señal principal puede pedir cuenta de tu proveedor",
+  "tipo": "web",
+  "url": "https://www.telemundo.com/en-vivo",
+  "estatal": false,
+  "verificado": false
+ },
+ {
+  "nombre": "Telemundo Al Día",
+  "pais": "Estados Unidos",
+  "categoria": "Canal de streaming gratis 24/7",
+  "tipo": "web",
+  "url": "https://www.telemundo.com/telemundo-al-dia",
+  "estatal": false,
+  "verificado": false
+ },
+ {
+  "nombre": "Azteca Uno",
+  "pais": "México",
+  "categoria": "TV abierta",
+  "tipo": "web",
+  "url": "https://www.tvazteca.com/aztecauno/",
+  "estatal": false,
+  "verificado": false
+ },
+ {
+  "nombre": "Imagen Televisión",
+  "pais": "México",
+  "categoria": "TV abierta",
+  "tipo": "web",
+  "url": "https://www.imagentv.com/",
+  "estatal": false,
+  "verificado": false
+ },
+ {
+  "nombre": "ADN 40",
+  "pais": "México",
+  "categoria": "Noticias",
+  "tipo": "web",
+  "url": "https://www.adn40.mx/",
+  "estatal": false,
+  "verificado": false
+ },
+ {
+  "nombre": "Canal Once",
+  "pais": "México",
+  "categoria": "TV pública",
+  "tipo": "web",
+  "url": "https://www.canalonce.mx/",
+  "estatal": true,
+  "verificado": false
+ },
+ {
+  "nombre": "Canal 22",
+  "pais": "México",
+  "categoria": "TV cultural pública",
+  "tipo": "web",
+  "url": "https://www.canal22.org.mx/",
+  "estatal": true,
+  "verificado": false
+ },
+ {
+  "nombre": "TV UNAM",
+  "pais": "México",
+  "categoria": "TV universitaria",
+  "tipo": "web",
+  "url": "https://tvunam.unam.mx/",
+  "estatal": true,
+  "verificado": false
+ }
+]
