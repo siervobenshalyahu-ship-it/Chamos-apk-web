@@ -1,0 +1,1 @@
+{"name": "Juegos de mesas venezolanos", "short_name": "Juegos", "start_url": "./index.html", "scope": "./", "display": "standalone", "background_color": "#06080f", "theme_color": "#06080f", "lang": "es", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}

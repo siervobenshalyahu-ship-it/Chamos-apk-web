@@ -40,7 +40,7 @@ section[hidden]{display:none}
   <button class="salir" id="salir" type="button">Salir</button>
 </header>
 
-<div class="tabs" role="tablist"><button type="button" role="tab" id="t-apk" class="on">📱 Android (APK)</button><button type="button" role="tab" id="t-win">🖥️ Windows (.exe)</button></div>
+<div class="tabs" role="tablist"><button type="button" role="tab" id="t-apk" class="on">📱 Android (APK)</button><button type="button" role="tab" id="t-win">🖥️ Windows (.exe)</button><button type="button" role="tab" id="t-ios">🍎 iPhone</button></div>
 <section id="p-apk">
 <div class="item"><div class="ic"><img src="img/icono-chamos.png" alt=""></div><div class="tx"><b>Chamos</b><small>La app de mensajería para venezolanos.</small></div><button data-app="chamos">Descargar</button></div>
 <div class="item"><div class="ic"><img src="img/icono-juegos.png" alt=""></div><div class="tx"><b>Juegos de mesas venezolanos</b><small>Dominó, truco, bingo y más.</small></div><button data-app="juegos">Descargar</button></div>
@@ -55,6 +55,13 @@ section[hidden]{display:none}
 <div class="item"><div class="ic"><img src="img/icono-chamos.png" alt=""></div><div class="tx"><b>Chamos para Windows (portátil)</b><small>Sin instalar. Versión de prueba.</small></div><button data-win="Chamos.exe">Descargar</button></div>
 <div class="item"><div class="ic"><img src="img/icono-chamos.png" alt=""></div><div class="tx"><b>Chamos para Windows (instalador)</b><small>Se instala como cualquier programa.</small></div><button data-win="Chamos-Instalador.exe">Descargar</button></div>
 
+</section>
+
+<section id="p-ios" hidden>
+<p class="nota" style="margin:0 0 12px">En iPhone se instalan desde <b>Safari</b>: abre el enlace, toca el botón <b>Compartir</b> (cuadro con flecha) y luego <b>Añadir a pantalla de inicio</b>. Queda con su icono, a pantalla completa y funciona sin conexión.</p>
+<div class="item"><div class="ic"><img src="img/icono-litoscopio.png" alt=""></div><div class="tx"><b>Litoscopio</b><small>Identifica rocas y minerales con fotos y pruebas de campo.</small></div><button data-ios="litoscopio/">Abrir</button></div>
+<div class="item"><div class="ic"><img src="img/icono-juegos.png" alt=""></div><div class="tx"><b>Juegos de mesas venezolanos</b><small>Dominó, truco, bingo y más.</small></div><button data-ios="juegos/">Abrir</button></div>
+<p class="nota">Chamos, Chamos TV, Golpe y Calendarios todavía no tienen versión para iPhone.</p>
 </section>
 
 <p class="msg" id="msg" role="status"></p>
@@ -89,16 +96,20 @@ section[hidden]{display:none}
   if (s.nombre) $("nom").textContent = s.nombre.split(" ")[0];
   $("salir").onclick = function () { try { localStorage.removeItem("chamos_sesion"); } catch (e) {} location.href = "index.html"; };
   function pestana(w) {
-    $("p-apk").hidden = w; $("p-win").hidden = !w;
-    $("t-apk").className = w ? "" : "on"; $("t-win").className = w ? "on" : "";
+    $("p-apk").hidden = w !== 0; $("p-win").hidden = w !== 1; $("p-ios").hidden = w !== 2;
+    $("t-apk").className = w === 0 ? "on" : ""; $("t-win").className = w === 1 ? "on" : ""; $("t-ios").className = w === 2 ? "on" : "";
     $("msg").textContent = "";
   }
-  $("t-apk").onclick = function () { pestana(false); };
-  $("t-win").onclick = function () { pestana(true); };
-  if (/Windows/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent)) pestana(true);
+  $("t-apk").onclick = function () { pestana(0); };
+  $("t-win").onclick = function () { pestana(1); };
+  $("t-ios").onclick = function () { pestana(2); };
+  if (/Windows/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent)) pestana(1);
+  if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) pestana(2);
   var DESCARGAS_CERRADAS = false; // poner en false para abrir las descargas
   function aviso(t) { $("msg").textContent = t; }
   document.addEventListener("click", function (ev) {
+    var i = ev.target.closest && ev.target.closest("button[data-ios]");
+    if (i) { location.href = i.getAttribute("data-ios"); return; }
     var b = ev.target.closest && ev.target.closest("button[data-app],button[data-win]");
     if (!b) return;
     if (DESCARGAS_CERRADAS) { aviso("Las descargas están cerradas por ahora. Estamos publicando una versión nueva de Chamos. Vuelve en unos días."); return; }
