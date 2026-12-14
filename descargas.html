@@ -107,6 +107,7 @@ section[hidden]{display:none}
   $("t-ios").onclick = function () { pestana(2); };
   if (/Windows/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent)) pestana(1);
   if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) pestana(2);
+  if (location.hash === "#iphone") pestana(2);
   var IOS_CERRADAS = true; // poner en false para abrir iPhone
   var DESCARGAS_CERRADAS = false; // poner en false para abrir las descargas
   function aviso(t) { $("msg").textContent = t; }
