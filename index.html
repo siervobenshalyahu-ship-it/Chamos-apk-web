@@ -946,12 +946,7 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
     ["Choroní", "Aragua", "choroni.jpg"]
   ]);
   setupRail(document.getElementById("track-juegos"));
-  /* Patrimonios: carruseles sin fotos todavía. Para agregar una foto, súbela a fotos/ con el nombre indicado aquí. */
-  function patrimonio(id, nombre, lugar, prefijo, n) {
-    var l = [];
-    for (var i = 1; i <= n; i++) l.push([nombre, lugar + " (foto " + i + " por agregar)", prefijo + "-" + i + ".jpg"]);
-    gallery(id, l);
-  }
+  /* Patrimonios: para agregar una foto, súbela a fotos/ y añade su línea aquí. */
   gallery("pat-coro", [
     ["La Vela de Coro", "Municipio Colina, Falcón", "patrimonio-coro-1.jpg"],
     ["Casona azul", "La Vela de Coro, Falcón", "patrimonio-coro-2.jpg"],
@@ -966,7 +961,19 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
     ["Plaza y monumento", "La Vela de Coro, Falcón", "patrimonio-coro-11.jpg"],
     ["Monumento y bandera", "La Vela de Coro, Falcón", "patrimonio-coro-12.jpg"]
   ]);
-  patrimonio("pat-canaima", "Parque Nacional Canaima", "Bolívar", "patrimonio-canaima", 5);
+  gallery("pat-canaima", [
+    ["Tepuy", "Gran Sabana", "patrimonio-canaima-1.jpg"],
+    ["Tepuyes", "Reflejo en el río", "patrimonio-canaima-2.jpg"],
+    ["Quebrada de Jaspe", "Gran Sabana", "patrimonio-canaima-3.jpg"],
+    ["Laguna de Canaima", "Palmeras", "patrimonio-canaima-4.jpg"],
+    ["Salto Ángel", "Desde abajo", "patrimonio-canaima-5.jpg"],
+    ["Salto de agua", "Gran Sabana", "patrimonio-canaima-6.jpg"],
+    ["Tepuyes y piedras", "Gran Sabana", "patrimonio-canaima-7.jpg"],
+    ["Tepuyes", "Desde el aire", "patrimonio-canaima-8.jpg"],
+    ["Canaima", "Por el río", "patrimonio-canaima-9.jpg"],
+    ["Tepuyes", "La sabana", "patrimonio-canaima-10.jpg"],
+    ["Salto Ángel", "La caída", "patrimonio-canaima-11.jpg"]
+  ]);
   gallery("pat-ucv", [
     ["Biblioteca Central", "Ciudad Universitaria", "patrimonio-ucv-1.jpg"],
     ["Aula Magna y Biblioteca", "Vista aérea", "patrimonio-ucv-2.jpg"],
