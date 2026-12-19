@@ -1265,6 +1265,22 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
     msg.textContent = ""; msg.className = "reg-msg"; $("reg-codigo").value = "";
     sub.textContent = ""; textos();
   }
+  /* Si el celular recarga la pestaña mientras miras tu correo, se recuerda el paso del código (10 min). */
+  function pendGuardar(m, n) {
+    try { localStorage.setItem("chamos_pend", JSON.stringify({ e: m, n: n || "", modo: modo, destino: destino, exp: Date.now() + 10 * 60 * 1000 })); } catch (er) {}
+  }
+  function pendBorrar() { try { localStorage.removeItem("chamos_pend"); } catch (er) {} }
+  function pendLeer() {
+    try { var p = JSON.parse(localStorage.getItem("chamos_pend") || "null"); if (p && p.e && p.exp > Date.now()) return p; } catch (er) {}
+    return null;
+  }
+  function irPaso2(m, aviso) {
+    paso = 2; paso2.style.display = "block"; otro.style.display = "inline-block"; go.style.display = "";
+    sub.textContent = "Te enviamos un código de 6 números a " + m + ". Escríbelo aquí.";
+    textos();
+    $("reg-codigo").focus();
+    msg.className = "reg-msg ok"; msg.textContent = aviso;
+  }
   function abrirReg(m) {
     modo = m || "reg"; paso1(); f.classList.add("on");
     try { $("reg-nombre").value = localStorage.getItem("chamos_reg_n") || ""; $("reg-email").value = localStorage.getItem("chamos_reg_e") || ""; } catch (e) {}
@@ -1283,7 +1299,7 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
     var a = ev.target.closest && ev.target.closest("[data-registro]");
     if (a) { ev.preventDefault(); destino = "chamos"; if (leer()) bajar("chamos"); else abrirReg("reg"); }
   });
-  otro.addEventListener("click", paso1);
+  otro.addEventListener("click", function () { pendBorrar(); paso1(); });
   $("reg-x").onclick = cerrarReg; $("cta-x").onclick = cerrarCta;
   f.addEventListener("click", function (e) { if (e.target === f) cerrarReg(); });
   cf.addEventListener("click", function (e) { if (e.target === cf) cerrarCta(); });
@@ -1318,17 +1334,15 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
           msg.className = "reg-msg ok"; msg.textContent = "Quedaste registrado. Te responderemos a " + m + " en un máximo de 24 horas. Revisa también Spam.";
           return;
         }
-        paso = 2; paso2.style.display = "block"; otro.style.display = "inline-block";
-        sub.textContent = "Te enviamos un código de 6 números a " + m + ". Escríbelo aquí.";
-        textos();
-        $("reg-codigo").focus();
-        msg.className = "reg-msg ok"; msg.textContent = "Código enviado. Revisa tu bandeja y también Spam.";
+        pendGuardar(m, n);
+        irPaso2(m, "Código enviado. Revisa tu bandeja y también Spam.");
       }).catch(function () { go.disabled = false; msg.textContent = "Sin conexión, intenta otra vez"; });
     } else {
       msg.textContent = "Verificando…";
       post("/web/verificar", { email: m, codigo: $("reg-codigo").value.trim(), app: (destino === "golpe" || destino === "juegos" || destino === "tv") ? destino : "chamos" }).then(function (j) {
         go.disabled = false;
         if (!j.ok) { msg.textContent = j.error || "Código incorrecto"; return; }
+        pendBorrar();
         guardar({ sesion: j.sesion, exp: j.exp, email: m.trim().toLowerCase(), nombre: j.nombre || n });
         pintarSesion();
         msg.className = "reg-msg ok"; msg.textContent = "¡Listo, entraste!";
@@ -1341,7 +1355,13 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
     }
   });
   pintarSesion();
-  if (location.hash === "#entrar" && !leer()) abrirReg("reg");
+  var pend = leer() ? null : pendLeer();
+  if (pend) {
+    destino = pend.destino || null;
+    abrirReg(pend.modo || "reg");
+    try { $("reg-email").value = pend.e; if (pend.n) $("reg-nombre").value = pend.n; } catch (er) {}
+    irPaso2(pend.e, "Escribe el código que te llegó a tu correo.");
+  } else if (location.hash === "#entrar" && !leer()) abrirReg("reg");
 })();
 </script>
 </body>
