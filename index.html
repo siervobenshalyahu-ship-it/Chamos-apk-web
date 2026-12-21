@@ -669,9 +669,10 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
       </div>
     </div>
     <details class="verifica">
-      <summary>¿Cómo sé que mi Chamos es la oficial?</summary>
-      <p>Descarga Chamos solo desde esta página. La app oficial está firmada con esta huella SHA-256:</p>
+      <summary>¿Cómo sé que mis apps de Chamos son las oficiales?</summary>
+      <p>Descarga las apps de Chamos solo desde esta página. <b>Chamos</b> y <b>Chamos TV</b> (las dos para Android) están firmadas con la misma clave, con esta huella SHA-256:</p>
       <code>1A:AC:CF:43:1A:C0:5A:0E:3D:00:5E:C8:40:6B:0E:9B:C7:76:F3:5F:3F:3C:42:F4:D8:88:72:1D:E9:5E:99:26</code>
+      <p><b>Para comprobarla:</b> con un computador, ejecuta <code style="display:inline">apksigner verify --print-certs Chamos.apk</code> (o <code style="display:inline">Chamos-TV.apk</code>) y compara la línea «SHA-256 digest» con la de arriba, sin los dos puntos. Si no coincide, no la instales. Además, la app Chamos muestra el aviso «Copia no oficial» si detecta que no está firmada con esta huella.</p>
       <p><b>Importante:</b> las versiones de Chamos firmadas con una huella anterior quedaron <b>obsoletas</b> y ya no funcionan ni reciben actualizaciones. Si tienes una, desinstálala e instala la versión nueva desde esta página. Guarda antes tu clave de recuperación para no perder tus chats cifrados.</p>
       <p>Si una copia muestra el aviso "Copia no oficial" o "Versión obsoleta", bórrala y descarga la oficial aquí.</p>
     </details>
