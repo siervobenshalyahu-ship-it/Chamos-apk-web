@@ -71,6 +71,10 @@ h1, h2, h3 { text-wrap: balance; font-family: var(--font-serif); font-weight: 40
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
+.seg-galeria { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 28px 4px 14px; margin-top: 8px; -webkit-overflow-scrolling: touch; }
+.seg-galeria a { flex: 0 0 min(240px, 70vw); scroll-snap-align: center; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); }
+.seg-galeria img { display: block; width: 100%; height: auto; }
+.seg-nota { max-width: 40em; margin: 14px auto 0; font-size: 14px; color: var(--muted); }
 .kicker { font-size: 12px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: var(--amber); }
 .flag { height: 4px; background: linear-gradient(90deg, var(--flag-y) 0 33.4%, var(--flag-b) 33.4% 66.7%, var(--flag-r) 66.7% 100%); }
 
@@ -579,6 +583,28 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
       <div class="frame" id="frame"></div>
       <div class="mixes" id="mixes"></div>
     </div>
+  </div>
+</section>
+
+<section id="seguridad" class="alt">
+  <div class="wrap" style="text-align:center">
+    <p class="kicker">Transparencia</p>
+    <h2>🛡️ Verifica la seguridad de <em>nuestra plataforma</em></h2>
+    <p class="lead" style="margin-inline:auto">No tienes que creernos a ciegas: el código es abierto (AGPL-3.0), se compila en GitHub y las apps llevan una huella de firma SHA-256 que tú mismo puedes comprobar.</p>
+    <p style="margin:18px auto 0;max-width:36em"><a class="btn solid" href="#seguridad-huella" onclick="var d=document.querySelector('footer .verifica');if(d)d.open=true;">Ver la huella oficial</a></p>
+    <div class="seg-galeria" id="seguridad-huella">
+      <a href="img/seguridad/captura-01.jpg" target="_blank" rel="noopener"><img src="img/seguridad/captura-01.jpg" alt="Captura 1 de 10 de una conversación con un asistente de IA sobre la seguridad de Chamos" loading="lazy" width="720" height="1560"></a>
+      <a href="img/seguridad/captura-02.jpg" target="_blank" rel="noopener"><img src="img/seguridad/captura-02.jpg" alt="Captura 2 de 10 de una conversación con un asistente de IA sobre la seguridad de Chamos" loading="lazy" width="720" height="1560"></a>
+      <a href="img/seguridad/captura-03.jpg" target="_blank" rel="noopener"><img src="img/seguridad/captura-03.jpg" alt="Captura 3 de 10 de una conversación con un asistente de IA sobre la seguridad de Chamos" loading="lazy" width="720" height="1560"></a>
+      <a href="img/seguridad/captura-04.jpg" target="_blank" rel="noopener"><img src="img/seguridad/captura-04.jpg" alt="Captura 4 de 10 de una conversación con un asistente de IA sobre la seguridad de Chamos" loading="lazy" width="720" height="1560"></a>
+      <a href="img/seguridad/captura-05.jpg" target="_blank" rel="noopener"><img src="img/seguridad/captura-05.jpg" alt="Captura 5 de 10 de una conversación con un asistente de IA sobre la seguridad de Chamos" loading="lazy" width="720" height="1560"></a>
+      <a href="img/seguridad/captura-06.jpg" target="_blank" rel="noopener"><img src="img/seguridad/captura-06.jpg" alt="Captura 6 de 10 de una conversación con un asistente de IA sobre la seguridad de Chamos" loading="lazy" width="720" height="1560"></a>
+      <a href="img/seguridad/captura-07.jpg" target="_blank" rel="noopener"><img src="img/seguridad/captura-07.jpg" alt="Captura 7 de 10 de una conversación con un asistente de IA sobre la seguridad de Chamos" loading="lazy" width="720" height="1560"></a>
+      <a href="img/seguridad/captura-08.jpg" target="_blank" rel="noopener"><img src="img/seguridad/captura-08.jpg" alt="Captura 8 de 10 de una conversación con un asistente de IA sobre la seguridad de Chamos" loading="lazy" width="720" height="1560"></a>
+      <a href="img/seguridad/captura-09.jpg" target="_blank" rel="noopener"><img src="img/seguridad/captura-09.jpg" alt="Captura 9 de 10 de una conversación con un asistente de IA sobre la seguridad de Chamos" loading="lazy" width="720" height="1560"></a>
+      <a href="img/seguridad/captura-10.jpg" target="_blank" rel="noopener"><img src="img/seguridad/captura-10.jpg" alt="Captura 10 de 10 de una conversación con un asistente de IA sobre la seguridad de Chamos" loading="lazy" width="720" height="1560"></a>
+    </div>
+    <p class="seg-nota">Capturas de una conversación con un asistente de IA que analizó cómo distribuimos Chamos. Es una opinión externa y no una auditoría; la comprobación que de verdad vale es comparar la huella SHA-256 de tu APK con la oficial.</p>
   </div>
 </section>
 
