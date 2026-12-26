@@ -395,6 +395,14 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
           <small style="display:block;margin-top:6px;line-height:1.5">Es normal con apps que no vienen de Play Store: Google aún no la conoce. Toca <b>“Más detalles”</b> y luego <b>“Instalar de todos modos”</b>. Para estar seguro, comprueba que la huella SHA-256 de la app coincida con la de esta página (sección “Verifica la seguridad”). Guarda Estados no pide ningún permiso y no lee tus mensajes.</small>
         </details>
       </div>
+      <div id="chamos-mensajes" style="margin:14px 0 0;padding:14px 16px;border:1px solid rgba(41,197,255,.5);border-radius:14px;background:rgba(7,10,31,.55);font-size:.92rem;line-height:1.5">
+        <b><img src="img/icono-chamos.png" alt="" width="28" height="28" style="vertical-align:middle;border-radius:6px"> Chamos Guardar WhatsApp</b> <small>(Android 10 o superior)</small><br>
+        Guarda en tu teléfono el texto de los avisos de WhatsApp que te llegan, para poder leerlos después, y las fotos y los videos de tus estados.
+        <span style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+          <button type="button" class="btn solid" data-bajar="mensajes" style="cursor:pointer">Descargar Chamos Guardar WhatsApp (Android)</button>
+        </span>
+        <small style="display:block;margin-top:10px;opacity:.85">Para descargarla te pedimos registrarte con tu correo (gratis). Pide permiso para leer las notificaciones; todo se guarda solo en tu teléfono, la app no tiene acceso a internet. Si Play Protect la bloquea, toca “Más detalles” y luego “Instalar de todos modos”.</small>
+      </div>
       <p class="ver-info" id="ver-info" style="margin:10px 0 0;font-size:.9rem;opacity:.8">Versión: <b id="ver-num">…</b> · <span id="ver-fecha"></span>Requiere Android 7.0 o superior</p>
       <div class="rail-wrap games hero-juegos"><div class="rail" id="track-juegos" role="region" aria-label="Carrusel de juegos: desliza con el dedo o usa las flechas" tabindex="0">
       <article class="shot gcard"><div class="art a1" aria-hidden="true"><svg viewBox="0 0 100 100"><g transform="rotate(-18 50 50)"><rect x="22" y="14" width="56" height="72" rx="8" fill="#f4f1e6" stroke="#1b1c20" stroke-width="3"/><path d="M22 50H78" stroke="#1b1c20" stroke-width="3"/><g fill="#1b1c20"><circle cx="38" cy="30" r="5"/><circle cx="62" cy="30" r="5"/><circle cx="50" cy="30" r="0"/><circle cx="38" cy="70" r="5"/><circle cx="62" cy="70" r="5"/><circle cx="50" cy="70" r="5"/></g></g></svg></div><div class="txt"><b>Dominó</b><small>Dominó venezolano de mesa, en parejas.</small></div><div class="acts"><a class="go" href="domino.html">Jugar</a></div></article>
@@ -1313,7 +1321,7 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
     bn.style.display = bx.style.display = (modo === "reg" && paso === 1) ? "" : "none";
     sub.textContent = paso === 2 ? sub.textContent :
       (ent ? "Escribe el correo con el que te registraste y te enviamos un código de 6 números."
-           : "Pon tu nombre y tu correo. Te enviamos un código de 6 números. Con tu cuenta podrás descargar Chamos" + (destino === "golpe" ? ", el juego" : destino === "juegos" ? ", los juegos de mesas" : destino === "tv" ? ", Chamos TV" : destino === "oficina" ? ", Herramientas de Oficina" : destino === "restaurador" ? ", Chamos Restaurador" : "") + " y usar Mi teléfono.");
+           : "Pon tu nombre y tu correo. Te enviamos un código de 6 números. Con tu cuenta podrás descargar Chamos" + (destino === "golpe" ? ", el juego" : destino === "juegos" ? ", los juegos de mesas" : destino === "tv" ? ", Chamos TV" : destino === "oficina" ? ", Herramientas de Oficina" : destino === "restaurador" ? ", Guarda Estados" : destino === "mensajes" ? ", Chamos Guardar WhatsApp" : "") + " y usar Mi teléfono.");
     go.textContent = paso === 2 ? "Verificar y entrar" : "Enviarme el código";
   }
   function paso1() {
@@ -1399,7 +1407,7 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
       }).catch(function () { go.disabled = false; msg.textContent = "Sin conexión, intenta otra vez"; });
     } else {
       msg.textContent = "Verificando…";
-      post("/web/verificar", { email: m, codigo: $("reg-codigo").value.trim(), app: (destino === "golpe" || destino === "juegos" || destino === "tv" || destino === "oficina" || destino === "restaurador") ? destino : "chamos" }).then(function (j) {
+      post("/web/verificar", { email: m, codigo: $("reg-codigo").value.trim(), app: (destino === "golpe" || destino === "juegos" || destino === "tv" || destino === "oficina" || destino === "restaurador" || destino === "mensajes") ? destino : "chamos" }).then(function (j) {
         go.disabled = false;
         if (!j.ok) { msg.textContent = j.error || "Código incorrecto"; return; }
         pendBorrar();
