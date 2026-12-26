@@ -1163,6 +1163,15 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
 })();
 </script>
 
+<div id="reg-aviso" role="dialog" aria-modal="true" style="display:none;position:fixed;inset:0;z-index:10000;align-items:center;justify-content:center;padding:16px;background:rgba(3,5,18,.95)">
+  <div style="max-width:400px;max-height:92vh;overflow:auto;background:#0d1236;border:1.5px solid #29c5ff;border-radius:20px;padding:24px 20px;color:#fff">
+    <h3 style="margin:0 0 10px">Antes de registrarte</h3>
+    <p style="margin:0 0 10px;line-height:1.5">Guardamos los datos de tu registro y <b>qué apps descargas</b> (fecha, IP, país y tipo de dispositivo) para saber qué apps se usan, protegerte de copias falsas y avisarte de actualizaciones. No vendemos ni compartimos tus datos.</p>
+    <p style="margin:0 0 16px"><a href="privacidad.html" target="_blank" rel="noopener" style="color:#9fb3ff">Leer la política de privacidad</a></p>
+    <button type="button" id="reg-aviso-si" class="reg-go" style="margin-top:0">Acepto y continuar</button>
+    <button type="button" id="reg-aviso-no" style="width:100%;margin-top:10px;background:none;border:1px solid #9fb3ff;color:#9fb3ff;border-radius:12px;padding:12px;font:inherit;cursor:pointer">Cancelar</button>
+  </div>
+</div>
 <div class="reg-fondo" id="reg-fondo" role="dialog" aria-modal="true" aria-labelledby="reg-t">
   <form class="reg-caja" id="reg-form" autocomplete="on">
     <button type="button" class="reg-x" id="reg-x" aria-label="Cerrar">&times;</button>
@@ -1195,7 +1204,7 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
         <option value="">Elige una opción</option><option>Un amigo o familiar</option><option>Redes sociales</option><option>Uptodown</option><option>Esta página web</option><option>Otro</option>
       </select>
       <label class="reg-chk"><input type="checkbox" id="reg-18"> Tengo 18 años o más</label>
-      <label class="reg-chk"><input type="checkbox" id="reg-acepto"> Acepto los <a href="privacidad.html" target="_blank" rel="noopener">términos y la política de privacidad</a></label>
+      
     </div>
     <div id="reg-paso2" style="display:none">
       <label for="reg-codigo">Código de 6 números que te llegó al correo</label>
@@ -1356,20 +1365,24 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
   function salir() { borrar(); pintarSesion(); cerrarCta(); cerrarReg(); }
   $("cta-salir").onclick = salir; sbtn.onclick = salir;
 
+  var aceptado = false;
+  $("reg-aviso-si").onclick = function () { $("reg-aviso").style.display = "none"; aceptado = true; form.dispatchEvent(new Event("submit", { cancelable: true })); };
+  $("reg-aviso-no").onclick = function () { $("reg-aviso").style.display = "none"; msg.className = "reg-msg"; msg.textContent = "Sin aceptar el aviso no podemos registrarte."; };
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var n = $("reg-nombre").value, m = $("reg-email").value;
     var ap = $("reg-apellido").value;
     if (paso === 1 && modo === "reg") {
       var er = n.trim().length < 2 ? "Escribe tu nombre" : ap.trim().length < 2 ? "Escribe tu apellido" :
-        !$("reg-pais").value ? "Elige tu país" : !$("reg-18").checked ? "Debes confirmar que tienes 18 años o más" :
-        !$("reg-acepto").checked ? "Debes aceptar los términos y la política de privacidad" : "";
+        !$("reg-pais").value ? "Elige tu país" : !$("reg-18").checked ? "Debes confirmar que tienes 18 años o más" : "";
       if (er) { msg.className = "reg-msg"; msg.textContent = er; return; }
+      if (!aceptado) { $("reg-aviso").style.display = "flex"; $("reg-aviso-si").focus(); return; }
     }
+    aceptado = false;
     go.disabled = true; msg.className = "reg-msg";
     if (paso === 1) {
       msg.textContent = "Enviando el código…";
-      post("/web/registro", { nombre: n, apellido: ap, email: m, entrar: modo === "ent", telefono: $("reg-tel").value, pais: $("reg-pais").value, ciudad: $("reg-ciudad").value, origen: $("reg-origen").value, mayor18: $("reg-18").checked, acepto: $("reg-acepto").checked }).then(function (j) {
+      post("/web/registro", { nombre: n, apellido: ap, email: m, entrar: modo === "ent", telefono: $("reg-tel").value, pais: $("reg-pais").value, ciudad: $("reg-ciudad").value, origen: $("reg-origen").value, mayor18: $("reg-18").checked, acepto: true }).then(function (j) {
         go.disabled = false;
         if (!j.ok) { msg.textContent = j.error || "No se pudo enviar el código"; return; }
         try { localStorage.setItem("chamos_reg_e", m); if (n) localStorage.setItem("chamos_reg_n", n); } catch (er) {}
