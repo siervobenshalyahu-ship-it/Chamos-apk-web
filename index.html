@@ -401,7 +401,14 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
         <span style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
           <button type="button" class="btn solid" data-bajar="mensajes" style="cursor:pointer">Descargar Chamos Guardar WhatsApp (Android)</button>
         </span>
-        <small style="display:block;margin-top:10px;opacity:.85">Para descargarla te pedimos registrarte con tu correo (gratis). Pide permiso para leer las notificaciones; todo se guarda solo en tu teléfono, la app no tiene acceso a internet. Si Play Protect la bloquea, toca “Más detalles” y luego “Instalar de todos modos”.</small>
+        <small style="display:block;margin-top:10px;opacity:.85">Para descargarla te pedimos registrarte con tu correo (gratis). Pide permiso para leer las notificaciones; todo se guarda solo en tu teléfono, la app no tiene acceso a internet.</small>
+        <details style="margin-top:8px"><summary style="cursor:pointer;color:#9fb3ff">¿Play Protect la bloquea o no deja activar las notificaciones?</summary>
+          <small style="display:block;margin-top:6px;line-height:1.5">
+            <b>1. Si Play Protect la bloquea:</b> toca <b>“Más detalles”</b> y luego <b>“Instalar de todos modos”</b>. Si no sale esa opción: abre Play Store, toca tu foto, <b>Play Protect</b>, el engranaje de arriba y apaga <b>“Analizar apps con Play Protect”</b> mientras la instalas. Después puedes volver a encenderlo.<br>
+            <b>2. Si no te deja activar el permiso de notificaciones (Android 13 o superior):</b> mantén pulsado el ícono de la app, toca <b>Información de la app</b>, los tres puntos de arriba y <b>“Permitir configuración restringida”</b>. Luego vuelve a la app y activa el guardado de mensajes.<br>
+            Para estar seguro, comprueba que la huella SHA-256 coincida con la de esta página.
+          </small>
+        </details>
       </div>
       <p class="ver-info" id="ver-info" style="margin:10px 0 0;font-size:.9rem;opacity:.8">Versión: <b id="ver-num">…</b> · <span id="ver-fecha"></span>Requiere Android 7.0 o superior</p>
       <div class="rail-wrap games hero-juegos"><div class="rail" id="track-juegos" role="region" aria-label="Carrusel de juegos: desliza con el dedo o usa las flechas" tabindex="0">
