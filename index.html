@@ -112,6 +112,20 @@ section { padding-block: clamp(60px, 9vw, 104px); }
 .head { display: grid; gap: 12px; max-width: 700px; margin-bottom: 40px; }
 .head h2 { font-size: clamp(30px, 5.4vw, 52px); line-height: 1.08; }
 .head p { color: var(--muted); }
+.acar{position:relative;display:flex;align-items:center;gap:8px;margin-top:8px}
+.acar-pista{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:6px 2px;flex:1}
+.acar-pista::-webkit-scrollbar{display:none}
+.acar-it{flex:0 0 min(78%,260px);scroll-snap-align:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.acar-it img{width:96px;height:96px;border-radius:22px;object-fit:cover;background:#fff}
+.acar-it h3{margin:4px 0 0;font-size:17px;line-height:1.25}
+.acar-it p{margin:0;color:var(--muted);font-size:14px;line-height:1.4;flex:1}
+.acar-it .btn{margin-top:8px;padding:10px 20px;font-size:14px;cursor:pointer}
+.acar-b{flex:0 0 40px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.acar-pts{display:flex;justify-content:center;gap:7px;margin-top:12px}
+.acar-pts i{width:8px;height:8px;border-radius:50%;background:var(--line);display:block}
+.acar-pts i.on{background:var(--amber)}
+@media (max-width:520px){.acar-b{display:none}}
+@media (prefers-reduced-motion:reduce){.acar-pista{scroll-behavior:auto}}
 .alt { background: var(--bg-2); border-block: 1px solid var(--line); }
 
 /* Galería */
@@ -388,7 +402,7 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
         <b><img src="img/icono-chamos.png" alt="" width="28" height="28" style="vertical-align:middle;border-radius:6px"> Guarda Estados</b> <small>(Android 10 o superior)</small><br>
         Guarda las fotos y los videos de los estados que ya viste.
         <span style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
-          <button type="button" class="btn solid" data-bajar="restaurador" style="cursor:pointer">Descargar Guarda Estados (Android)</button>
+          <button type="button" class="btn solid" data-bajar="restaurador" style="cursor:pointer">Descargar Chamos guardado de estados (Android)</button>
         </span>
         <small style="display:block;margin-top:10px;opacity:.85">Para descargarla te pedimos registrarte con tu correo (gratis). Si el teléfono pide permiso para instalar apps de esta fuente, acéptalo.</small>
         <details style="margin-top:8px"><summary style="cursor:pointer;color:#9fb3ff">¿Play Protect la bloquea?</summary>
@@ -426,6 +440,31 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
   </div>
 </header>
 <div class="flag" aria-hidden="true"></div>
+
+<section id="aplicaciones">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Para tu teléfono Android</p>
+      <h2>Las aplicaciones de Chamos</h2>
+      <p>Todas gratis. Desliza o usa las flechas para verlas.</p>
+    </div>
+    <div class="acar" id="acar">
+      <button type="button" class="acar-b" id="acar-prev" aria-label="Anterior">&#8249;</button>
+      <div class="acar-pista" id="acar-pista" tabindex="0" role="region" aria-label="Aplicaciones de Chamos">
+<article class="acar-it"><img src="img/icono-chamos.png" alt="" width="96" height="96" loading="lazy"><h3>Chamos</h3><p>La app de mensajería para venezolanos.</p><button type="button" class="btn solid" data-bajar="chamos">Descargar</button></article>
+<article class="acar-it"><img src="img/icono-juegos.png" alt="" width="96" height="96" loading="lazy"><h3>Juegos de mesas venezolanos</h3><p>Dominó, truco, bingo y más.</p><button type="button" class="btn solid" data-bajar="juegos">Descargar</button></article>
+<article class="acar-it"><img src="img/icono-golpe.png" alt="" width="96" height="96" loading="lazy"><h3>Golpe, secuestro o traición</h3><p>El juego de acción en Caracas.</p><button type="button" class="btn solid" data-bajar="golpe">Descargar</button></article>
+<article class="acar-it"><img src="img/icono-tv.png" alt="" width="96" height="96" loading="lazy"><h3>Chamos TV</h3><p>TV en vivo de Venezuela y el mundo.</p><a class="btn solid" href="descargas.html">Descargar</a></article>
+<article class="acar-it"><img src="img/icono-litoscopio.png" alt="" width="96" height="96" loading="lazy"><h3>Litoscopio</h3><p>Identifica rocas y minerales con fotos y pruebas de campo.</p><a class="btn solid" href="descargas.html">Descargar</a></article>
+<article class="acar-it"><img src="img/icono-calendarios.png" alt="" width="96" height="96" loading="lazy"><h3>Calendarios</h3><p>Lunisolar, Enoc, Jubileos, hebreo y caraíta con Shabat y fiestas.</p><a class="btn solid" href="descargas.html">Descargar</a></article>
+<article class="acar-it"><img src="img/icono-oficina.png" alt="" width="96" height="96" loading="lazy"><h3>Chamos Herramientas de Oficina</h3><p>Convierte y traduce documentos con tu cuenta de Chamos.</p><button type="button" class="btn solid" data-bajar="oficina">Descargar</button></article>
+<article class="acar-it"><img src="img/icono-guardar-estados.png" alt="" width="96" height="96" loading="lazy"><h3>Chamos guardado de estados</h3><p>Guarda las fotos y los videos de los estados que ya viste.</p><button type="button" class="btn solid" data-bajar="restaurador">Descargar</button></article>
+      </div>
+      <button type="button" class="acar-b" id="acar-next" aria-label="Siguiente">&#8250;</button>
+    </div>
+    <div class="acar-pts" id="acar-pts" aria-hidden="true"></div>
+  </div>
+</section>
 
 <section id="venezuela" class="alt">
   <div class="wrap">
@@ -1244,8 +1283,8 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
       <button type="button" data-bajar="chamos"><img class="cta-ico" src="img/icono-chamos.png" alt="" width="32" height="32"> Descargar Chamos</button>
       <button type="button" data-bajar="juegos"><img class="cta-ico" src="img/icono-juegos.png" alt="" width="32" height="32"> Descargar Juegos de mesas venezolanos</button>
       <button type="button" data-bajar="golpe"><img class="cta-ico" src="img/icono-golpe.png" alt="" width="32" height="32"> Descargar el juego Golpe, secuestro o traición</button>
-      <button type="button" data-bajar="oficina"><img class="cta-ico" src="img/icono-chamos.png" alt="" width="32" height="32"> Descargar Chamos Herramientas de Oficina</button>
-      <button type="button" data-bajar="restaurador"><img class="cta-ico" src="img/icono-chamos.png" alt="" width="32" height="32"> Descargar Guarda Estados</button>
+      <button type="button" data-bajar="oficina"><img class="cta-ico" src="img/icono-oficina.png" alt="" width="32" height="32"> Descargar Chamos Herramientas de Oficina</button>
+      <button type="button" data-bajar="restaurador"><img class="cta-ico" src="img/icono-guardar-estados.png" alt="" width="32" height="32"> Descargar Chamos guardado de estados</button>
       <button type="button" data-bajar="win"><img class="cta-ico" src="img/icono-chamos.png" alt="" width="32" height="32"> Descargar Chamos para Windows</button>
       <a href="descargas.html#iphone"><img src="img/manzana-negra.png" alt="" style="height:22px;width:auto;background:#fff;border-radius:7px;padding:3px 5px;vertical-align:-6px;margin-right:6px"> Versiones para iPhone</a>
       <a href="telefono.html">📍 Mi teléfono: ubicación y alarma</a>
@@ -1437,6 +1476,23 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
     try { $("reg-email").value = pend.e; if (pend.n) $("reg-nombre").value = pend.n; } catch (er) {}
     irPaso2(pend.e, "Escribe el código que te llegó a tu correo.");
   } else if (location.hash === "#entrar" && !leer()) abrirReg("reg");
+})();
+</script>
+
+<script>
+(function(){
+  var p=document.getElementById("acar-pista"); if(!p) return;
+  var its=[].slice.call(p.children), pts=document.getElementById("acar-pts"), t=null, pausa=false;
+  its.forEach(function(){var i=document.createElement("i");pts.appendChild(i)});
+  function idx(){var c=p.scrollLeft+p.clientWidth/2,b=0,d=1e9;its.forEach(function(e,i){var m=Math.abs(e.offsetLeft+e.offsetWidth/2-c);if(m<d){d=m;b=i}});return b}
+  function marca(){var k=idx();[].forEach.call(pts.children,function(e,i){e.className=i===k?"on":""})}
+  function ir(i){i=(i+its.length)%its.length;p.scrollTo({left:its[i].offsetLeft-(p.clientWidth-its[i].offsetWidth)/2,behavior:"smooth"})}
+  document.getElementById("acar-prev").onclick=function(){ir(idx()-1)};
+  document.getElementById("acar-next").onclick=function(){ir(idx()+1)};
+  p.addEventListener("scroll",marca,{passive:true}); marca();
+  ["pointerdown","touchstart","mouseenter","focusin"].forEach(function(n){p.addEventListener(n,function(){pausa=true},{passive:true})});
+  ["mouseleave","focusout"].forEach(function(n){p.addEventListener(n,function(){pausa=false})});
+  setInterval(function(){if(!pausa&&!document.hidden&&!matchMedia("(prefers-reduced-motion:reduce)").matches)ir(idx()+1)},4500);
 })();
 </script>
 </body>
