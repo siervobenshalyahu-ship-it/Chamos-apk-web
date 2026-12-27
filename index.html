@@ -399,21 +399,21 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
         <small style="display:block;margin-top:10px;opacity:.85">Para descargarla te pedimos registrarte con tu correo (gratis). Si el teléfono pide permiso para instalar apps de esta fuente, acéptalo.</small>
       </div>
       <div id="chamos-restaurador" style="margin:14px 0 0;padding:14px 16px;border:1px solid rgba(41,197,255,.5);border-radius:14px;background:rgba(7,10,31,.55);font-size:.92rem;line-height:1.5">
-        <b><img src="img/icono-chamos.png" alt="" width="28" height="28" style="vertical-align:middle;border-radius:6px"> Guarda Estados</b> <small>(Android 10 o superior)</small><br>
+        <b><img src="img/icono-chamos.png" alt="" width="28" height="28" style="vertical-align:middle;border-radius:6px"> Chamos guardado de estados</b> <small>(Android 10 o superior)</small><br>
         Guarda las fotos y los videos de los estados que ya viste.
         <span style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
           <button type="button" class="btn solid" data-bajar="restaurador" style="cursor:pointer">Descargar Chamos guardado de estados (Android)</button>
         </span>
         <small style="display:block;margin-top:10px;opacity:.85">Para descargarla te pedimos registrarte con tu correo (gratis). Si el teléfono pide permiso para instalar apps de esta fuente, acéptalo.</small>
         <details style="margin-top:8px"><summary style="cursor:pointer;color:#9fb3ff">¿Play Protect la bloquea?</summary>
-          <small style="display:block;margin-top:6px;line-height:1.5">Es normal con apps que no vienen de Play Store: Google aún no la conoce. Toca <b>“Más detalles”</b> y luego <b>“Instalar de todos modos”</b>. Para estar seguro, comprueba que la huella SHA-256 de la app coincida con la de esta página (sección “Verifica la seguridad”). Guarda Estados no pide ningún permiso y no lee tus mensajes.</small>
+          <small style="display:block;margin-top:6px;line-height:1.5">Es normal con apps que no vienen de Play Store: Google aún no la conoce. Toca <b>“Más detalles”</b> y luego <b>“Instalar de todos modos”</b>. Para estar seguro, comprueba que la huella SHA-256 de la app coincida con la de esta página (sección “Verifica la seguridad”). Chamos guardado de estados no pide ningún permiso y no lee tus mensajes.</small>
         </details>
       </div>
       <div id="chamos-mensajes" style="margin:14px 0 0;padding:14px 16px;border:1px solid rgba(41,197,255,.5);border-radius:14px;background:rgba(7,10,31,.55);font-size:.92rem;line-height:1.5">
-        <b><img src="img/icono-chamos.png" alt="" width="28" height="28" style="vertical-align:middle;border-radius:6px"> Chamos Guardar WhatsApp</b> <small>(Android 10 o superior)</small><br>
+        <b><img src="img/icono-chamos.png" alt="" width="28" height="28" style="vertical-align:middle;border-radius:6px"> Guardar Chamos/WhatsApp</b> <small>(Android 10 o superior)</small><br>
         Guarda en tu teléfono el texto de los avisos de WhatsApp que te llegan, para poder leerlos después, y las fotos y los videos de tus estados.
         <span style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
-          <button type="button" class="btn solid" data-bajar="mensajes" style="cursor:pointer">Descargar Chamos Guardar WhatsApp (Android)</button>
+          <button type="button" class="btn solid" data-bajar="mensajes" style="cursor:pointer">Descargar Guardar Chamos/WhatsApp (Android)</button>
         </span>
         <small style="display:block;margin-top:10px;opacity:.85">Para descargarla te pedimos registrarte con tu correo (gratis). Pide permiso para leer las notificaciones; todo se guarda solo en tu teléfono, la app no tiene acceso a internet.</small>
         <details style="margin-top:8px"><summary style="cursor:pointer;color:#9fb3ff">¿Play Protect la bloquea o no deja activar las notificaciones?</summary>
@@ -1367,7 +1367,7 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
     bn.style.display = bx.style.display = (modo === "reg" && paso === 1) ? "" : "none";
     sub.textContent = paso === 2 ? sub.textContent :
       (ent ? "Escribe el correo con el que te registraste y te enviamos un código de 6 números."
-           : "Pon tu nombre y tu correo. Te enviamos un código de 6 números. Con tu cuenta podrás descargar Chamos" + (destino === "golpe" ? ", el juego" : destino === "juegos" ? ", los juegos de mesas" : destino === "tv" ? ", Chamos TV" : destino === "oficina" ? ", Herramientas de Oficina" : destino === "restaurador" ? ", Guarda Estados" : destino === "mensajes" ? ", Chamos Guardar WhatsApp" : "") + " y usar Mi teléfono.");
+           : "Pon tu nombre y tu correo. Te enviamos un código de 6 números. Con tu cuenta podrás descargar Chamos" + (destino === "golpe" ? ", el juego" : destino === "juegos" ? ", los juegos de mesas" : destino === "tv" ? ", Chamos TV" : destino === "oficina" ? ", Herramientas de Oficina" : destino === "restaurador" ? ", Chamos guardado de estados" : destino === "mensajes" ? ", Guardar Chamos/WhatsApp" : "") + " y usar Mi teléfono.");
     go.textContent = paso === 2 ? "Verificar y entrar" : "Enviarme el código";
   }
   function paso1() {
