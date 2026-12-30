@@ -302,6 +302,7 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
 .ia-form input { flex: 1; min-width: 0; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; }
 .ia-form button { padding: 0 16px; border: 0; border-radius: 12px; background: var(--amber); color: #111; font-weight: 700; cursor: pointer; }
 .ia-form button:disabled { opacity: .5; }
+body.ia-abierto .cuenta-btn, body.ia-abierto .salir-btn { display: none !important; }
 @media (max-width: 480px) { .ia-panel { right: 0; bottom: 0; width: 100vw; height: 100dvh; border-radius: 0; } body.ia-abierto { overflow: hidden; } }
 .banner-hebreo{margin:22px auto 8px;max-width:1120px}
 .banner-hebreo img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
@@ -884,6 +885,7 @@ footer b { color: var(--ink); letter-spacing: .24em; font-size: 13px; }
       .then(function (j) {
         var r = j && j.respuesta;
         espera.textContent = r || (j && j.error) || "No pude responder ahora. Intenta otra vez.";
+        if (!r && j && j.detalle) { var det = document.createElement("small"); det.style.cssText = "display:block;margin-top:6px;opacity:.65;font-size:11px;word-break:break-word"; det.textContent = "Detalle: " + j.detalle; espera.appendChild(det); }
         if (r) historial.push({ rol: "assistant", texto: r });
         else historial.pop();
       })
