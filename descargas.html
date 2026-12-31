@@ -40,7 +40,7 @@ section[hidden]{display:none}
   <button class="salir" id="salir" type="button">Salir</button>
 </header>
 
-<div class="tabs" role="tablist"><button type="button" role="tab" id="t-apk" class="on">📱 Android (APK)</button><button type="button" role="tab" id="t-win">🖥️ Windows (.exe)</button><button type="button" role="tab" id="t-ios"><img src="img/manzana-negra.png" alt="" style="height:20px;width:auto;background:#fff;border-radius:6px;padding:2px 4px;vertical-align:-5px;margin-right:4px"> iPhone</button></div>
+<div class="tabs" role="tablist"><button type="button" role="tab" id="t-apk" class="on">📱 Android (APK)</button><button type="button" role="tab" id="t-win">🖥️ Windows (.exe)</button><button type="button" role="tab" id="t-linux">🐧 Linux</button><button type="button" role="tab" id="t-ios"><img src="img/manzana-negra.png" alt="" style="height:20px;width:auto;background:#fff;border-radius:6px;padding:2px 4px;vertical-align:-5px;margin-right:4px"> iPhone</button></div>
 <section id="p-apk">
 <div class="item"><div class="ic"><img src="img/icono-chamos.png" alt=""></div><div class="tx"><b>Chamos</b><small>La app de mensajería para venezolanos.</small></div><button data-app="chamos">Descargar</button></div>
 <div class="item"><div class="ic"><img src="img/icono-juegos.png" alt=""></div><div class="tx"><b>Juegos de mesas venezolanos</b><small>Dominó, truco, bingo y más.</small></div><button data-app="juegos">Descargar</button></div>
@@ -60,6 +60,11 @@ section[hidden]{display:none}
 
 </section>
 
+<section id="p-linux" hidden>
+<p class="nota" style="margin:0 0 12px">Chamos TV para Linux de 64 bits. Versión de prueba.</p>
+<div class="item"><div class="ic"><img src="img/icono-tv.png" alt=""></div><div class="tx"><b>Chamos TV para Linux (AppImage)</b><small>Sin instalar: dale permiso con chmod +x y ábrelo.</small></div><button data-linux="Chamos-TV-Linux-x86_64.AppImage">Descargar</button></div>
+<div class="item"><div class="ic"><img src="img/icono-tv.png" alt=""></div><div class="tx"><b>Chamos TV para Linux (.deb)</b><small>Para Debian, Ubuntu y derivadas: sudo dpkg -i archivo.deb</small></div><button data-linux="Chamos-TV-Linux-amd64.deb">Descargar</button></div>
+</section>
 <section id="p-ios" hidden>
 <p class="nota" style="margin:0 0 12px">En iPhone se instalan desde <b>Safari</b>: abre el enlace, toca el botón <b>Compartir</b> (cuadro con flecha) y luego <b>Añadir a pantalla de inicio</b>. Queda con su icono, a pantalla completa y funciona sin conexión.</p>
 <div class="item"><div class="ic"><img src="img/icono-chamos.png" alt=""></div><div class="tx"><b>Chamos</b><small>La app de mensajería para venezolanos (iPhone, versión de prueba).</small></div><button disabled style="opacity:.5" data-ios="https://github.com/siervobenshalyahu-ship-it/Chamos/releases/download/ios-sin-firmar/Chamos-sin-firmar.ipa">Solo por suscripción</button></div>
@@ -106,25 +111,34 @@ section[hidden]{display:none}
   if (s.nombre) $("nom").textContent = s.nombre.split(" ")[0];
   $("salir").onclick = function () { try { localStorage.removeItem("chamos_sesion"); } catch (e) {} location.href = "index.html"; };
   function pestana(w) {
-    $("p-apk").hidden = w !== 0; $("p-win").hidden = w !== 1; $("p-ios").hidden = w !== 2;
-    $("t-apk").className = w === 0 ? "on" : ""; $("t-win").className = w === 1 ? "on" : ""; $("t-ios").className = w === 2 ? "on" : "";
+    $("p-apk").hidden = w !== 0; $("p-win").hidden = w !== 1; $("p-ios").hidden = w !== 2; $("p-linux").hidden = w !== 3;
+    $("t-apk").className = w === 0 ? "on" : ""; $("t-win").className = w === 1 ? "on" : ""; $("t-ios").className = w === 2 ? "on" : ""; $("t-linux").className = w === 3 ? "on" : "";
     $("msg").textContent = "";
   }
   $("t-apk").onclick = function () { pestana(0); };
   $("t-win").onclick = function () { pestana(1); };
   $("t-ios").onclick = function () { pestana(2); };
+  $("t-linux").onclick = function () { pestana(3); };
   if (/Windows/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent)) pestana(1);
   if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) pestana(2);
+  if (/Linux/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent)) pestana(3);
   if (location.hash === "#iphone") pestana(2);
+  if (location.hash === "#linux") pestana(3);
   var IOS_CERRADAS = true; // poner en false para abrir iPhone
   var DESCARGAS_CERRADAS = false; // poner en false para abrir las descargas
   function aviso(t) { $("msg").textContent = t; }
   document.addEventListener("click", function (ev) {
     var i = ev.target.closest && ev.target.closest("button[data-ios]");
     if (i) { var cer = IOS_CERRADAS && !i.getAttribute("data-abierto"); aviso(cer ? "Bloqueado: esta versión para iPhone es solo por suscripción." : ""); if (!cer) location.href = i.getAttribute("data-ios"); return; }
-    var b = ev.target.closest && ev.target.closest("button[data-app],button[data-win]");
+    var b = ev.target.closest && ev.target.closest("button[data-app],button[data-win],button[data-linux]");
     if (!b) return;
     if (DESCARGAS_CERRADAS) { aviso("Las descargas están cerradas por ahora. Estamos publicando una versión nueva de Chamos. Vuelve en unos días."); return; }
+    var lin = b.getAttribute("data-linux");
+    if (lin) {
+      aviso("Tu descarga para Linux está empezando…");
+      location.href = "https://github.com/siervobenshalyahu-ship-it/Chamos/releases/download/tv-linux-ultimo/" + lin;
+      return;
+    }
     var win = b.getAttribute("data-win");
     if (win) {
       aviso("Tu descarga para Windows está empezando…");
