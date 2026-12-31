@@ -396,14 +396,21 @@ body.ia-abierto .cuenta-btn, body.ia-abierto .salir-btn { display: none !importa
         <b>🐧 Chamos para Linux</b> <small style="opacity:.8">(64 bits, versiones de prueba)</small><br>
         Aquí iremos poniendo todas las aplicaciones de Chamos para tu computadora con Linux. Para descargarlas te pedimos registrarte con tu correo (gratis).
         <div style="margin-top:12px;padding:10px 12px;border:1px solid rgba(255,255,255,.14);border-radius:12px">
+          <b><img src="img/icono-chamos.png" alt="" width="24" height="24" style="vertical-align:middle;border-radius:6px"> Chamos (mensajería)</b> <small style="opacity:.8">· versión de prueba</small>
+          <span style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+            <button type="button" class="btn solid" data-bajar="linux-chamos-appimage" style="cursor:pointer">AppImage (sin instalar)</button>
+            <button type="button" class="btn" data-bajar="linux-chamos-deb" style="cursor:pointer">Paquete .deb (Debian y Ubuntu)</button>
+          </span>
+        </div>
+        <div style="margin-top:12px;padding:10px 12px;border:1px solid rgba(255,255,255,.14);border-radius:12px">
           <b><img src="img/icono-tv.png" alt="" width="24" height="24" style="vertical-align:middle;border-radius:6px"> Chamos TV</b> <small style="opacity:.8">· disponible</small>
           <span style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
             <button type="button" class="btn solid" data-bajar="linux-appimage" style="cursor:pointer">AppImage (sin instalar)</button>
             <button type="button" class="btn" data-bajar="linux-deb" style="cursor:pointer">Paquete .deb (Debian y Ubuntu)</button>
           </span>
         </div>
-        <div style="margin-top:8px;opacity:.75"><b>Próximamente en Linux:</b> Chamos (mensajes), Herramientas de Oficina, guardado de estados, Juegos de mesas venezolanos y Golpe, secuestro o traición.</div>
-        <small style="display:block;margin-top:10px;opacity:.85"><b>AppImage:</b> descárgalo, dale permiso con <code>chmod +x Chamos-TV-Linux-x86_64.AppImage</code> y ábrelo. <b>.deb:</b> instálalo con <code>sudo dpkg -i Chamos-TV-Linux-amd64.deb</code>.</small>
+        <div style="margin-top:8px;opacity:.75"><b>Próximamente en Linux:</b> Herramientas de Oficina, guardado de estados, Juegos de mesas venezolanos y Golpe, secuestro o traición.</div>
+        <small style="display:block;margin-top:10px;opacity:.85"><b>AppImage:</b> descárgalo, dale permiso con <code>chmod +x Chamos-TV-Linux-x86_64.AppImage</code> (o <code>Chamos-Linux-x86_64.AppImage</code>) y ábrelo. <b>.deb:</b> instálalo con <code>sudo dpkg -i Chamos-TV-Linux-amd64.deb</code>.</small>
       </div>
       <div id="chamos-oficina" style="margin:14px 0 0;padding:14px 16px;border:1px solid rgba(41,197,255,.5);border-radius:14px;background:rgba(7,10,31,.55);font-size:.92rem;line-height:1.5">
         <b><img src="img/icono-chamos.png" alt="" width="28" height="28" style="vertical-align:middle;border-radius:6px"> Chamos Herramientas de Oficina</b> <small style="opacity:.8">(Android 7.0 o superior)</small><br>
@@ -1365,6 +1372,12 @@ body.ia-abierto .cuenta-btn, body.ia-abierto .salir-btn { display: none !importa
       if (!leer()) { destino = app; abrirReg("reg"); return; }
       cmsg.className = "reg-msg ok"; cmsg.textContent = "¡Listo! Tu descarga para Windows está empezando…";
       location.href = "https://github.com/siervobenshalyahu-ship-it/Chamos/releases/download/windows-prueba/" + (app === "win" ? "Chamos.exe" : "Chamos-Instalador.exe");
+      return;
+    }
+    if (app === "linux-chamos-appimage" || app === "linux-chamos-deb") {
+      if (!leer()) { destino = app; abrirReg("reg"); return; }
+      cmsg.className = "reg-msg ok"; cmsg.textContent = "¡Listo! Tu descarga de Chamos para Linux está empezando…";
+      location.href = "https://github.com/siervobenshalyahu-ship-it/Chamos/releases/download/linux-prueba/" + (app === "linux-chamos-appimage" ? "Chamos-Linux-x86_64.AppImage" : "Chamos-Linux-amd64.deb");
       return;
     }
     if (app === "linux-appimage" || app === "linux-deb") {

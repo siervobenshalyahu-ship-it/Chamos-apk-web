@@ -62,9 +62,11 @@ section[hidden]{display:none}
 
 <section id="p-linux" hidden>
 <p class="nota" style="margin:0 0 12px">Chamos para Linux de 64 bits. Versiones de prueba. Aquí irán todas las aplicaciones.</p>
+<div class="item"><div class="ic"><img src="img/icono-chamos.png" alt=""></div><div class="tx"><b>Chamos mensajería (AppImage)</b><small>Sin instalar: dale permiso con chmod +x y ábrelo. Versión de prueba.</small></div><button data-linux="linux-prueba/Chamos-Linux-x86_64.AppImage">Descargar</button></div>
+<div class="item"><div class="ic"><img src="img/icono-chamos.png" alt=""></div><div class="tx"><b>Chamos mensajería (.deb)</b><small>Para Debian, Ubuntu y derivadas: sudo dpkg -i archivo.deb</small></div><button data-linux="linux-prueba/Chamos-Linux-amd64.deb">Descargar</button></div>
 <div class="item"><div class="ic"><img src="img/icono-tv.png" alt=""></div><div class="tx"><b>Chamos TV (AppImage)</b><small>Sin instalar: dale permiso con chmod +x y ábrelo.</small></div><button data-linux="Chamos-TV-Linux-x86_64.AppImage">Descargar</button></div>
 <div class="item"><div class="ic"><img src="img/icono-tv.png" alt=""></div><div class="tx"><b>Chamos TV (.deb)</b><small>Para Debian, Ubuntu y derivadas: sudo dpkg -i archivo.deb</small></div><button data-linux="Chamos-TV-Linux-amd64.deb">Descargar</button></div>
-<p class="nota" style="margin:12px 0 0">Próximamente en Linux: Chamos (mensajes), Herramientas de Oficina, guardado de estados, Juegos de mesas venezolanos y Golpe, secuestro o traición.</p>
+<p class="nota" style="margin:12px 0 0">Próximamente en Linux: Herramientas de Oficina, guardado de estados, Juegos de mesas venezolanos y Golpe, secuestro o traición.</p>
 </section>
 <section id="p-ios" hidden>
 <p class="nota" style="margin:0 0 12px">En iPhone se instalan desde <b>Safari</b>: abre el enlace, toca el botón <b>Compartir</b> (cuadro con flecha) y luego <b>Añadir a pantalla de inicio</b>. Queda con su icono, a pantalla completa y funciona sin conexión.</p>
@@ -137,7 +139,7 @@ section[hidden]{display:none}
     var lin = b.getAttribute("data-linux");
     if (lin) {
       aviso("Tu descarga para Linux está empezando…");
-      location.href = "https://github.com/siervobenshalyahu-ship-it/Chamos/releases/download/tv-linux-ultimo/" + lin;
+      location.href = "https://github.com/siervobenshalyahu-ship-it/Chamos/releases/download/" + (lin.indexOf("/") > 0 ? lin : "tv-linux-ultimo/" + lin);
       return;
     }
     var win = b.getAttribute("data-win");
